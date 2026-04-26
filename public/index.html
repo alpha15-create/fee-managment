@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fee Management</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <h1>Fee Management</h1>
+        <p class="tagline">Add, edit, and track student fee records</p>
+      </header>
+
+      <main class="layout">
+        <section class="panel form-panel" aria-labelledby="form-heading">
+          <h2 id="form-heading">Record</h2>
+          <form id="record-form" class="form" novalidate>
+            <label class="field">
+              <span>Student name</span>
+              <input type="text" id="name" name="name" autocomplete="name" required />
+            </label>
+            <label class="field">
+              <span>Father name</span>
+              <input type="text" id="father" name="father" autocomplete="off" required />
+            </label>
+            <label class="field">
+              <span>Amount</span>
+              <input type="text" id="amount" name="amount" inputmode="decimal" required />
+            </label>
+            <div class="actions">
+              <button type="submit" class="btn btn-primary" id="submit-btn">Add record</button>
+              <button type="button" class="btn btn-secondary" id="cancel-edit" hidden>Cancel edit</button>
+            </div>
+          </form>
+          <p id="form-message" class="message" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="panel list-panel" aria-labelledby="list-heading">
+          <div class="list-header">
+            <h2 id="list-heading">All records</h2>
+            <button type="button" class="btn btn-ghost" id="refresh-btn" title="Reload from server">
+              Refresh
+            </button>
+          </div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">Student</th>
+                  <th scope="col">Father</th>
+                  <th scope="col">Amount</th>
+                  <th scope="col" class="col-actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="records-body">
+                <tr class="empty-row">
+                  <td colspan="4">Loading…</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
